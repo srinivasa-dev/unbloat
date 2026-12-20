@@ -172,8 +172,16 @@ lsof -i -a -c Unbloat</code></pre>
             <a class="btn secondary" href="https://github.com/srinivasa-dev/unbloat/blob/main/releases/v0.1.0/SHA256SUMS.txt">SHA-256</a>
           </div>
         </div>
-        <p style="font-size:13px;color:var(--muted);margin:16px 0 8px;">Unsigned open-source build note: verify the SHA-256 checksum, then Right-click &rarr; Open or run:</p>
-        <pre><code>xattr -dr com.apple.quarantine /Applications/Unbloat.app</code></pre>
+        <h3 style="font-size:15px;margin:20px 0 8px;">How to open on first launch (unsigned open-source build)</h3>
+        <ol style="margin:0 0 12px 18px;padding:0;font-size:13.5px;color:var(--muted);line-height:1.7;">
+          <li>Open <code>Unbloat-v0.1.0-macOS.dmg</code> and drag <strong>Unbloat</strong> into <code>/Applications</code>.</li>
+          <li>Double-click <strong>Unbloat</strong> once. Because this open-source build is not yet Apple-notarized ($99/yr Developer ID), macOS shows <em>&ldquo;Apple could not verify Unbloat is free of malware&rdquo;</em>. Click <strong>Done</strong> (do not click Move to Bin).</li>
+          <li>Go to <strong>System Settings &rarr; Privacy &amp; Security</strong>, scroll to <strong>Security</strong>, and click <strong>Open Anyway</strong> next to Unbloat. Confirm with Touch ID or your password once.</li>
+        </ol>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 8px;">Or skip System Settings with Terminal after verifying the SHA-256 checksum:</p>
+        <pre><code>xattr -dr com.apple.quarantine /Applications/Unbloat.app
+open /Applications/Unbloat.app</code></pre>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0;">Prefer zero Gatekeeper prompt? You can build Unbloat locally from source via <a href="https://github.com/srinivasa-dev/unbloat#build-from-source">GitHub</a>.</p>
       </div>
     </section>
 

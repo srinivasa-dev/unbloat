@@ -21,10 +21,11 @@ cd dist && shasum -a 256 Unbloat-v0.1.0-macOS.dmg > SHA256SUMS.txt
 
 ## Gatekeeper (Unsigned Open-Source Builds)
 
-Until signed with an Apple Developer ID and notarized, macOS Gatekeeper warns on first launch for downloaded `.dmg` builds. Users can either **Right-click -> Open** (or **System Settings -> Privacy & Security -> Open Anyway**) or clear the quarantine attribute after verifying the SHA-256 checksum:
+Until signed with an Apple Developer ID and notarized, macOS Gatekeeper warns on first launch for downloaded `.dmg` builds. Users should click **Done** (not Move to Bin), verify `SHA256SUMS.txt`, and allow it once via **System Settings -> Privacy & Security -> Open Anyway**, or clear the quarantine attribute in Terminal:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Unbloat.app
+open /Applications/Unbloat.app
 ```
 
 ## Optional Future Code Signing & Notarization

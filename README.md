@@ -24,7 +24,22 @@
   <a href="releases/v0.1.0/SHA256SUMS.txt"><img alt="SHA-256 Checksum" src="https://img.shields.io/badge/checksum-SHA--256-lightgrey?style=flat-square" /></a>
 </p>
 
-> **Unsigned open-source build:** After dragging **Unbloat** into `/Applications`, Right-click -> Open (or run `xattr -dr com.apple.quarantine /Applications/Unbloat.app`) once. Verify integrity anytime against [SHA256SUMS.txt](releases/v0.1.0/SHA256SUMS.txt).
+## Download & Install
+
+**Direct download:** [Unbloat-v0.1.0-macOS.dmg](https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg) (`18 MB` · macOS 13+ · [SHA-256](releases/v0.1.0/SHA256SUMS.txt) · [All Releases](https://github.com/srinivasa-dev/unbloat/releases))
+
+1. Open `Unbloat-v0.1.0-macOS.dmg` and drag **Unbloat** into `/Applications`.
+2. Double-click **Unbloat** once. Because this is a free, unsigned open-source build (no paid Apple Developer notarization yet), macOS shows *"Apple could not verify Unbloat is free of malware"*. Click **Done** (do **not** click Move to Bin).
+3. Allow it once using either method:
+   - **System Settings (no Terminal):** Open **System Settings -> Privacy & Security**, scroll down to **Security**, click **Open Anyway** next to Unbloat, and confirm with Touch ID or your password.
+   - **Terminal (fastest):**
+     ```bash
+     xattr -dr com.apple.quarantine /Applications/Unbloat.app
+     open /Applications/Unbloat.app
+     ```
+4. After that first approval, Unbloat opens normally every time.
+
+*(Optional: you can also avoid the Gatekeeper popup completely by building from source locally below.)*
 
 **Unbloat** is an open-source Flutter desktop app for macOS built for everyday users, business laptops, gamers, UI/UX designers, and mobile/web/backend developers. It scans the hidden folders macOS groups under "System Data", protects active project versions, defaults to **Move to Trash**, and gives you copyable Terminal commands whenever macOS blocks direct deletion.
 
@@ -76,17 +91,9 @@ lsof -i -a -c Unbloat
 
 Expected output: empty.
 
-## Install or build from source
+## Build from source
 
-### Download
-
-- **Direct DMG download (stored in this repo):** [Unbloat-v0.1.0-macOS.dmg](https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg)
-- **Checksum:** [releases/v0.1.0/SHA256SUMS.txt](releases/v0.1.0/SHA256SUMS.txt)
-- **GitHub Releases:** [github.com/srinivasa-dev/unbloat/releases](https://github.com/srinivasa-dev/unbloat/releases)
-
-For unsigned open-source builds, macOS Gatekeeper may ask you to confirm on first launch (Right-click -> Open, or run `xattr -dr com.apple.quarantine /Applications/Unbloat.app` after verifying the SHA-256 checksum).
-
-### Build locally
+If you prefer compiling locally (no Gatekeeper popup at all):
 
 ```bash
 git clone https://github.com/srinivasa-dev/unbloat.git
