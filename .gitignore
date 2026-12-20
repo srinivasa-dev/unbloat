@@ -50,9 +50,11 @@ app.*.map.json
 # macOS / Xcode release outputs
 /dist/
 *.dmg
+!releases/**/*.dmg
 *.app
 *.dSYM
 SHA256SUMS.txt
+!releases/**/SHA256SUMS.txt
 *.xcuserstate
 DerivedData/
 macos/Flutter/ephemeral/

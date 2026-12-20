@@ -10,6 +10,14 @@
   <a href="https://unbloat.srinivasa.dev"><img alt="Website" src="https://img.shields.io/badge/site-unbloat.srinivasa.dev-lightgrey?style=flat-square" /></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg"><strong>Download Unbloat v0.1.0 (.dmg)</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/srinivasa-dev/unbloat/releases">All Releases</a>
+  &nbsp;&middot;&nbsp;
+  <a href="releases/v0.1.0/SHA256SUMS.txt">SHA-256 Checksum</a>
+</p>
+
 **Unbloat** is an open-source Flutter desktop app for macOS built for everyday users, business laptops, gamers, UI/UX designers, and mobile/web/backend developers. It scans the hidden folders macOS groups under "System Data", protects active project versions, defaults to **Move to Trash**, and gives you copyable Terminal commands whenever macOS blocks direct deletion.
 
 ## Why is your macOS System Data always so high?
@@ -62,9 +70,13 @@ Expected output: empty.
 
 ## Install or build from source
 
-### Download (GitHub Releases)
+### Download
 
-Grab the latest `.dmg` and `SHA256SUMS.txt` from [Releases](https://github.com/srinivasa-dev/unbloat/releases/latest). For unsigned open-source builds, macOS Gatekeeper may ask you to confirm on first launch (Right-click -> Open, or run `xattr -dr com.apple.quarantine /Applications/Unbloat.app` after verifying the checksum).
+- **Direct DMG download (stored in this repo):** [Unbloat-v0.1.0-macOS.dmg](https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg)
+- **Checksum:** [releases/v0.1.0/SHA256SUMS.txt](releases/v0.1.0/SHA256SUMS.txt)
+- **GitHub Releases:** [github.com/srinivasa-dev/unbloat/releases](https://github.com/srinivasa-dev/unbloat/releases)
+
+For unsigned open-source builds, macOS Gatekeeper may ask you to confirm on first launch (Right-click -> Open, or run `xattr -dr com.apple.quarantine /Applications/Unbloat.app` after verifying the SHA-256 checksum).
 
 ### Build locally
 
