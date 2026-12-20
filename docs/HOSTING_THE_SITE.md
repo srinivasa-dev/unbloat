@@ -2,13 +2,18 @@
 
 The `site/` folder is pure static HTML, CSS, and SVG with zero build step and zero trackers.
 
-## Option 1: Cloudflare Pages (Recommended)
+## Option 1: Cloudflare Workers Static Assets (Recommended)
 
-1. Connect `https://github.com/srinivasa-dev/unbloat` in Cloudflare Pages.
-2. Set **Build command** to empty and **Build output directory** to `site`.
-3. Add custom domain `unbloat.srinivasa.dev` (Cloudflare configures DNS + TLS automatically).
-4. Enable **Web Analytics** in the Cloudflare Pages dashboard (free, unlimited, cookieless — Cloudflare auto-injects its lightweight beacon with zero code changes needed).
-5. Track desktop app installs using built-in **GitHub Releases download counts** (surfaced automatically by the Shields.io badge in `README.md`) while keeping `Unbloat.app` 100% offline.
+`wrangler.jsonc` at the repo root is already configured to serve `./site` directly:
+
+1. Connect `https://github.com/srinivasa-dev/unbloat` in Cloudflare **Workers & Pages**.
+2. Leave **Build command** empty and **Deploy command** as `npx wrangler deploy`.
+3. Click **Deploy**.
+4. Under **Settings -> Domains & Routes**, add custom domain `unbloat.srinivasa.dev`.
+5. Enable **Web Analytics** in the Cloudflare dashboard (free, unlimited, cookieless).
+6. Track desktop app installs via built-in **GitHub Releases download counts** (linked by the Shields.io badge in `README.md`) while keeping `Unbloat.app` 100% offline.
+
+*(If using classic **Cloudflare Pages** instead, set Build command empty and Build output directory to `site`.)*
 
 ## Option 2: GitHub Pages
 
