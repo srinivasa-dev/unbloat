@@ -32,6 +32,7 @@
         <a href="#why-system-data">Why System Data?</a>
         <a href="#audiences">Who It Covers</a>
         <a href="#offline">Offline Proof</a>
+        <a href="#download">Download</a>
         <a href="https://github.com/srinivasa-dev/unbloat">GitHub</a>
         <select id="themePicker" class="theme-select" aria-label="Theme">
           <option value="system">System</option>
@@ -153,6 +154,26 @@ lsof -i -a -c Unbloat</code></pre>
           <h3>Copyable Terminal fallback</h3>
           <p style="color:var(--muted);font-size:14px;">If a folder requires admin privileges, Full Disk Access, or is protected by SIP, Unbloat never tries sneaky workarounds. It gives you the exact Terminal command with a Copy button and dry-run preview.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2>Download Unbloat</h2>
+      <p class="sub">Free, open source (Apache 2.0), and 100% offline. Built for macOS 13+ (Apple Silicon &amp; Intel).</p>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+          <div>
+            <div style="font-size:18px;font-weight:700;">Unbloat v0.1.0 for macOS</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">Direct DMG download (~18 MB) &middot; Zero trackers &middot; Move to Trash default</div>
+          </div>
+          <div class="cta-row" style="justify-content:flex-start;">
+            <a class="btn primary" href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg">Download DMG</a>
+            <a class="btn secondary" href="https://github.com/srinivasa-dev/unbloat/releases">All Releases</a>
+            <a class="btn secondary" href="https://github.com/srinivasa-dev/unbloat/blob/main/releases/v0.1.0/SHA256SUMS.txt">SHA-256</a>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin:16px 0 8px;">Unsigned open-source build note: verify the SHA-256 checksum, then Right-click &rarr; Open or run:</p>
+        <pre><code>xattr -dr com.apple.quarantine /Applications/Unbloat.app</code></pre>
       </div>
     </section>
 
