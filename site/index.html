@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unbloat - Find and Clean Hidden macOS System Data</title>
+  <meta name="description" content="100% offline, open-source macOS app that shows what is hiding inside System Data for everyday users, gamers, designers, and developers.">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unbloat - Find and Clean Hidden macOS System Data">
+  <meta property="og:description" content="100% offline, open-source macOS app that shows what is hiding inside System Data for everyday users, gamers, designers, and developers.">
+  <meta property="og:url" content="https://unbloat.srinivasa.dev">
+  <meta property="og:image" content="https://unbloat.srinivasa.dev/assets/og-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unbloat - Find and Clean Hidden macOS System Data">
+  <meta name="twitter:description" content="100% offline, open-source macOS app that shows what is hiding inside System Data.">
+  <meta name="twitter:image" content="https://unbloat.srinivasa.dev/assets/og-banner.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.svg" alt="Unbloat icon">
+        <span>Unbloat</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#why-system-data">Why System Data?</a>
+        <a href="#audiences">Who It Covers</a>
+        <a href="#offline">Offline Proof</a>
+        <a href="https://github.com/srinivasa-dev/unbloat">GitHub</a>
+        <select id="themePicker" class="theme-select" aria-label="Theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <img class="app-icon" src="assets/icon.svg" alt="Unbloat macOS icon">
+      <div class="pill-row">
+        <span class="pill mint">100% Offline</span>
+        <span class="pill lavender">Apache 2.0 Open Source</span>
+        <span class="pill sky">macOS 13+</span>
+        <span class="pill butter">Move to Trash by Default</span>
+      </div>
+      <h1>See what is actually hiding inside macOS System Data.</h1>
+      <p class="lead">
+        Unbloat scans your Mac completely offline, breaks down the mystery grey bar in plain English, protects active projects, and gives you copyable Terminal commands whenever macOS blocks direct cleanup.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/srinivasa-dev/unbloat/releases/latest">Download for macOS</a>
+        <a class="btn secondary" href="https://github.com/srinivasa-dev/unbloat">View Source on GitHub</a>
+      </div>
+    </section>
+
+    <section id="why-system-data">
+      <h2>Why is your macOS System Data always so huge?</h2>
+      <p class="sub">
+        Open System Settings -> Storage and you will often see 80 GB to 150 GB sitting under one grey label called System Data. Finder does not tell you what lives inside it because most of it is hidden inside <code>~/Library</code>, <code>/Library</code>, <code>/System/Library/AssetsV2</code>, and dot-folders.
+      </p>
+      <div class="card">
+        <strong>A typical Mac storage bar before cleaning</strong>
+        <div class="storage-bar" role="img" aria-label="macOS storage bar with large grey System Data segment">
+          <div class="seg-apps"></div>
+          <div class="seg-docs"></div>
+          <div class="seg-dev"></div>
+          <div class="seg-other"></div>
+          <div class="seg-sys"></div>
+          <div class="seg-free"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#f06f6f"></i>Applications</span>
+          <span><i class="dot" style="background:#f29e54"></i>Documents</span>
+          <span><i class="dot" style="background:#f2cc5c"></i>Developer</span>
+          <span><i class="dot" style="background:#62d492"></i>Other</span>
+          <span><i class="dot" style="background:#7e8694"></i>System Data (often 100+ GB hidden here)</span>
+        </div>
+      </div>
+
+      <div style="margin-top:20px; overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Real example we reclaimed on one Mac</th><th>Where it hid</th><th>Size</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>6 iOS Simulator runtimes (3 duplicated twice)</td><td><code>/Library/.../Cryptex</code> + <code>/System/Library/AssetsV2</code></td><td>~65 GB</td></tr>
+            <tr><td>Old Gradle caches &amp; 10 wrapper versions</td><td><code>~/.gradle/caches</code> + <code>wrapper/dists</code></td><td>19 GB</td></tr>
+            <tr><td>Unused Android tablet AVD &amp; old NDK 26.3</td><td><code>~/.android/avd</code> + <code>~/Library/Android/sdk</code></td><td>10 GB</td></tr>
+            <tr><td>Old AI browser recordings &amp; backups</td><td><code>~/.gemini/antigravity*</code></td><td>9.5 GB</td></tr>
+            <tr><td>Xcode iOS DeviceSupport &amp; DerivedData</td><td><code>~/Library/Developer/Xcode</code></td><td>7.1 GB</td></tr>
+            <tr><td>Headless Chrome, Stremio &amp; old Android Studio</td><td><code>~/Library/Application Support</code> &amp; <code>Caches</code></td><td>~9.6 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="audiences">
+      <h2>Built for how people actually use a Mac</h2>
+      <p class="sub">Whether you write code, design interfaces, play games, or just live in Slack and Zoom, Unbloat checks the real folders that grow quietly over months.</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="pill sky">Everyday &amp; Business</span>
+          <h3>Office, Chat &amp; Media</h3>
+          <p style="color:var(--muted);font-size:14px;">Slack, Teams, Zoom logs/recordings, Discord, Telegram, WhatsApp cache, Notion, OneDrive, DriveFS, Dropbox, Mail attachments, Spotify, uninstalled app leftovers, and old <code>.dmg</code> installers.</p>
+        </div>
+        <div class="card">
+          <span class="pill butter">Gaming</span>
+          <h3>Launchers &amp; Shaders</h3>
+          <p style="color:var(--muted);font-size:14px;">Steam shaders/appcache and installed game sizes, Epic, Battle.net, Riot, Minecraft, CrossOver/Whisky bottles, emulator shader caches, Unity, Unreal, and Godot. Saves and ROMs are never touched.</p>
+        </div>
+        <div class="card">
+          <span class="pill lavender">UI/UX Design</span>
+          <h3>Creative Caches</h3>
+          <p style="color:var(--muted);font-size:14px;">Figma desktop/font cache, Sketch caches and autosaves, Adobe Creative Cloud, After Effects/Premiere disk caches, Affinity, Blender, Rive, Framer, font caches, and CleanShot/Shottr caches.</p>
+        </div>
+        <div class="card">
+          <span class="pill lavender">Mobile Dev</span>
+          <h3>iOS, Android &amp; Flutter</h3>
+          <p style="color:var(--muted);font-size:14px;">Flags duplicate iOS <code>Cryptex</code> + <code>AssetsV2</code> runtimes, old simulators, DeviceSupport, AVDs, NDKs (protecting Flutter's default), Gradle wrappers, CocoaPods, pub-cache, and old Android Studio versions.</p>
+        </div>
+        <div class="card">
+          <span class="pill sky">Web &amp; Backend</span>
+          <h3>Node, Docker &amp; Languages</h3>
+          <p style="color:var(--muted);font-size:14px;">npm, yarn, pnpm, Bun, old nvm Node versions, Playwright/Puppeteer/Chrome-headless, stale <code>node_modules</code>, Docker, Colima, Homebrew, pip/uv/poetry, Cargo/target, Go, Maven, and cloud CLI caches.</p>
+        </div>
+        <div class="card">
+          <span class="pill mint">AI Tools &amp; IDEs</span>
+          <h3>Agents &amp; Local Models</h3>
+          <p style="color:var(--muted);font-size:14px;">Codex, Antigravity, Claude Code &amp; Desktop, Cursor, Windsurf, Copilot, Gemini CLI, Ollama, HuggingFace, LM Studio, Whisper, PyTorch, and VS Code cached VSIXs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="offline">
+      <h2>Verify offline behavior yourself</h2>
+      <p class="sub">Unbloat is distributed outside the Mac App Store without App Sandbox so it can inspect hidden developer paths. It omits the macOS network client entitlement completely.</p>
+      <pre><code># Run this while Unbloat is open. It should return no output.
+lsof -i -a -c Unbloat</code></pre>
+      <div class="grid grid-2" style="margin-top:16px;">
+        <div class="card">
+          <h3>Move to Trash by default</h3>
+          <p style="color:var(--muted);font-size:14px;">Filesystem deletions move to macOS Trash unless you explicitly switch to Permanent Delete in Settings. Official CLI actions (<code>simctl</code>, <code>brew</code>, <code>docker</code>) are clearly labeled because they cannot use Trash.</p>
+        </div>
+        <div class="card">
+          <h3>Copyable Terminal fallback</h3>
+          <p style="color:var(--muted);font-size:14px;">If a folder requires admin privileges, Full Disk Access, or is protected by SIP, Unbloat never tries sneaky workarounds. It gives you the exact Terminal command with a Copy button and dry-run preview.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="notice">
+        <strong>Use at your own risk:</strong> Unbloat shows a mandatory confirmation dialog before every deletion. The developer (Srinivasa Yadav) and contributors are not responsible for any lost files, broken projects, deleted game saves, or system issues. Provided AS IS under the Apache License, Version 2.0. Read the <a href="disclaimer.html">Disclaimer</a>, <a href="terms.html">Terms</a>, and <a href="privacy.html">Privacy Policy</a>.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>Copyright &copy; 2026 <a href="https://srinivasa.dev">Srinivasa Yadav</a>. Licensed under Apache-2.0.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="https://github.com/srinivasa-dev/unbloat">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const sel = document.getElementById('themePicker');
+    const rawSaved = localStorage.getItem('unbloat-theme') || 'system';
+    const saved = rawSaved === 'slate' || rawSaved === 'black' ? 'dark' : rawSaved;
+    const apply = (v) => {
+      if (v === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', v);
+      sel.value = v;
+    };
+    apply(saved);
+    sel.addEventListener('change', (e) => {
+      localStorage.setItem('unbloat-theme', e.target.value);
+      apply(e.target.value);
+    });
+  </script>
+</body>
+</html>

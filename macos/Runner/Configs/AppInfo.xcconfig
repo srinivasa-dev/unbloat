@@ -1,0 +1,5 @@
+// Application-level settings for the Unbloat macOS target.
+
+PRODUCT_NAME = Unbloat
+PRODUCT_BUNDLE_IDENTIFIER = dev.srinivasa.unbloat
+PRODUCT_COPYRIGHT = Copyright © 2026 Srinivasa Yadav. Licensed under the Apache License, Version 2.0.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - Unbloat</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://unbloat.srinivasa.dev/assets/og-banner.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html"><img src="assets/icon.svg" alt="Unbloat icon"><span>Unbloat</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="https://github.com/srinivasa-dev/unbloat">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-body">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated: December 20, 2026 &middot; App: Unbloat (<code>dev.srinivasa.unbloat</code>) &middot; Developer: Srinivasa Yadav</p>
+
+    <h2>The Short Version</h2>
+    <p>Unbloat runs 100% offline on your Mac. It collects zero personal data, makes zero network requests, and ships with zero analytics, advertising, or crash-reporting SDKs.</p>
+
+    <h2>Local Files Stored by Unbloat</h2>
+    <p>Your preferences and local cleanup history stay strictly on your machine:</p>
+    <pre><code>~/Library/Application Support/Unbloat/settings.json
+~/Library/Application Support/Unbloat/history.jsonl</code></pre>
+    <p>Unbloat never transmits these files anywhere. You can inspect or delete them anytime.</p>
+
+    <h2>How to Verify</h2>
+    <p>The macOS entitlements omit <code>com.apple.security.network.client</code>. While Unbloat is open, run <code>lsof -i -a -c Unbloat</code> in Terminal to confirm zero active network sockets.</p>
+
+    <h2>This Website (unbloat.srinivasa.dev)</h2>
+    <p>This website is static HTML and CSS with no cookies, no ad scripts, and no cross-site tracking. Your theme choice is stored locally in <code>localStorage</code>. It is hosted on Cloudflare Pages and may use cookieless Cloudflare Web Analytics (aggregate page views, referrers, and country only) alongside standard HTTP edge logs to deliver pages and protect against abuse. App downloads are tracked solely through GitHub Releases download counts.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or privacy inquiries can be submitted via <a href="https://github.com/srinivasa-dev/unbloat/issues">GitHub Issues</a> or <a href="https://srinivasa.dev">srinivasa.dev</a>.</p>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>Copyright &copy; 2026 <a href="https://srinivasa.dev">Srinivasa Yadav</a>. Apache-2.0.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

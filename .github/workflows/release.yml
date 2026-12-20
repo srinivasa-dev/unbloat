@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Run tests
+        run: flutter test
+      - name: Build macOS release
+        run: flutter build macos --release
+      - name: Package DMG and checksum
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          APP_PATH="build/macos/Build/Products/Release/Unbloat.app"
+          DMG_NAME="Unbloat-${VERSION}-macOS.dmg"
+          mkdir -p dist/dmg_root
+          cp -R "${APP_PATH}" dist/dmg_root/
+          ln -s /Applications dist/dmg_root/Applications
+          hdiutil create -volname "Unbloat" -srcfolder dist/dmg_root -ov -format UDZO "dist/${DMG_NAME}"
+          cd dist && shasum -a 256 "${DMG_NAME}" > SHA256SUMS.txt
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: |
+            dist/*.dmg
+            dist/SHA256SUMS.txt

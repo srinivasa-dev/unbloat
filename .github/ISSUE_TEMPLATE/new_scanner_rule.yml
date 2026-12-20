@@ -1,0 +1,44 @@
+name: New Scanner Rule
+description: Suggest a safe cache, log, or leftover path for macOS users, gamers, designers, or developers.
+title: "[Rule]: "
+labels: ["scanner-rule"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Everyday & Business
+        - Gaming
+        - UI/UX & Design
+        - Mobile & iOS
+        - Android
+        - Web & Node
+        - Backend & Docker
+        - AI & IDE Tools
+        - System Bloat
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Exact macOS path(s)
+      placeholder: "~/Library/Caches/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Proposed safety rating
+      options:
+        - Safe (purely rebuildable cache or log)
+        - Check First (user media, installs, models, or autosaves)
+    validations:
+      required: true
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: What must never be touched?
+      placeholder: "Saved projects, login tokens, game saves, ROMs, etc."
+    validations:
+      required: true
