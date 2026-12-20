@@ -3,20 +3,28 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg">
+    <img alt="Download Unbloat v0.1.0 for macOS" src="https://img.shields.io/badge/Download%20for%20macOS-v0.1.0%20(.dmg%20%C2%B7%2018%20MB)-1D6B46?style=for-the-badge&logo=apple&logoColor=white" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/srinivasa-dev/unbloat/releases">
+    <img alt="All Releases" src="https://img.shields.io/badge/All%20Releases-GitHub-2B2E35?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+  &nbsp;
+  <a href="https://unbloat.srinivasa.dev">
+    <img alt="Website" src="https://img.shields.io/badge/Website-unbloat.srinivasa.dev-235D96?style=for-the-badge" />
+  </a>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-green?style=flat-square" /></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%2013%2B-informational?style=flat-square" />
   <img alt="Offline" src="https://img.shields.io/badge/network-0%20requests%20(offline)-brightgreen?style=flat-square" />
   <a href="https://github.com/srinivasa-dev/unbloat/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/srinivasa-dev/unbloat/total?style=flat-square&label=downloads&color=blue" /></a>
-  <a href="https://unbloat.srinivasa.dev"><img alt="Website" src="https://img.shields.io/badge/site-unbloat.srinivasa.dev-lightgrey?style=flat-square" /></a>
+  <a href="releases/v0.1.0/SHA256SUMS.txt"><img alt="SHA-256 Checksum" src="https://img.shields.io/badge/checksum-SHA--256-lightgrey?style=flat-square" /></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg"><strong>Download Unbloat v0.1.0 (.dmg)</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/srinivasa-dev/unbloat/releases">All Releases</a>
-  &nbsp;&middot;&nbsp;
-  <a href="releases/v0.1.0/SHA256SUMS.txt">SHA-256 Checksum</a>
-</p>
+> **Unsigned open-source build:** After dragging **Unbloat** into `/Applications`, Right-click -> Open (or run `xattr -dr com.apple.quarantine /Applications/Unbloat.app`) once. Verify integrity anytime against [SHA256SUMS.txt](releases/v0.1.0/SHA256SUMS.txt).
 
 **Unbloat** is an open-source Flutter desktop app for macOS built for everyday users, business laptops, gamers, UI/UX designers, and mobile/web/backend developers. It scans the hidden folders macOS groups under "System Data", protects active project versions, defaults to **Move to Trash**, and gives you copyable Terminal commands whenever macOS blocks direct deletion.
 
