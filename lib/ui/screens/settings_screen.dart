@@ -5,7 +5,11 @@ import '../../core/app_constants.dart';
 import '../../core/app_controller.dart';
 import '../../core/models/cleanup_item.dart';
 import '../../theme/unbloat_theme.dart';
+import '../dialogs/full_disk_access_dialog.dart';
 import '../dialogs/legal_and_confirm_dialogs.dart';
+import '../dialogs/unbloat_dialog_helper.dart';
+import '../dialogs/update_dialog.dart';
+import '../dialogs/walkthrough_dialog.dart';
 import '../widgets/unbloat_widgets.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -138,7 +142,7 @@ class SettingsScreen extends StatelessWidget {
                     segments: const [
                       ButtonSegment(
                         value: DeletionMode.trash,
-                        label: Text('Move to Trash (Default)'),
+                        label: Text('Move to Trash'),
                       ),
                       ButtonSegment(
                         value: DeletionMode.permanent,
@@ -146,21 +150,41 @@ class SettingsScreen extends StatelessWidget {
                       ),
                     ],
                     selected: {s.deletionMode},
-                    onSelectionChanged: (sel) =>
-                        controller.updateDeletionMode(sel.first),
+                    onSelectionChanged: (sel) async {
+                      final next = sel.first;
+                      await controller.updateDeletionMode(next);
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                next == DeletionMode.trash
+                                    ? 'Default mode set to Move to Trash.'
+                                    : 'Default mode set to Permanent Delete. Files bypass Trash.',
+                              ),
+                              duration: const Duration(seconds: 3),
+                            ),
+                          );
+                      }
+                    },
                   ),
                 ],
               ),
               const SizedBox(height: 10),
               Text(
-                'A confirmation dialog is always shown before deleting anything. Official CLIs (simctl, brew, pnpm, docker) delete directly and cannot use Trash.',
+                'Move to Trash is the safe default. Empty Trash in Finder to reclaim APFS disk space. Official CLIs (simctl, brew, pnpm, docker) delete directly and cannot use Trash.',
                 style: TextStyle(fontSize: 12, color: uc.textMuted),
               ),
               Divider(height: 32, color: uc.border),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 10,
                 children: [
                   Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
                         'Full Disk Access',
@@ -180,13 +204,22 @@ class SettingsScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  OutlinedButton(
-                    onPressed: () async {
-                      await controller.nativeBridge
-                          .openFullDiskAccessSettings();
-                      await controller.refreshFullDiskAccess();
-                    },
-                    child: const Text('Open System Settings'),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      TextButton.icon(
+                        onPressed: controller.refreshFullDiskAccess,
+                        icon: const Icon(Icons.refresh_rounded, size: 15),
+                        label: const Text('Re-check'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () =>
+                            FullDiskAccessDialog.show(context, controller),
+                        icon: const Icon(Icons.shield_outlined, size: 15),
+                        label: const Text('Set Up Full Disk Access'),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -250,6 +283,49 @@ class SettingsScreen extends StatelessWidget {
         ),
         const SizedBox(height: 22),
 
+        // Guided Walkthrough
+        _SectionCard(
+          title: 'Guided Walkthrough',
+          trailing: OutlinedButton.icon(
+            onPressed: () =>
+                WalkthroughDialog.show(context, controller, isReplay: true),
+            icon: const Icon(Icons.replay_rounded, size: 16),
+            label: const Text('Replay Walkthrough'),
+          ),
+          child: Text(
+            'Review the sample scan preview, Move to Trash defaults, Full Disk Access setup, and Command Queue fallback anytime. Does not touch any files on your Mac.',
+            style: TextStyle(fontSize: 12.5, color: uc.textMuted),
+          ),
+        ),
+        const SizedBox(height: 22),
+
+        // Updates (manual-only)
+        _SectionCard(
+          title: 'Updates',
+          trailing: OutlinedButton.icon(
+            onPressed: () => UpdateDialog.show(context, controller),
+            icon: const Icon(Icons.system_update_alt_rounded, size: 16),
+            label: const Text('Check for Updates'),
+          ),
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                'Installed: v${AppConstants.version}. Checks GitHub Releases only when you click Check for Updates (zero background requests).',
+                style: TextStyle(fontSize: 12.5, color: uc.textMuted),
+              ),
+              if (controller.availableUpdate != null)
+                PastelBadge(
+                  label: '${controller.availableUpdate!.tagName} available',
+                  tone: PastelTone.mint,
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+
         // Disclaimer, Privacy & Legal
         _SectionCard(
           title: 'Disclaimer, Privacy & Open Source',
@@ -264,7 +340,7 @@ class SettingsScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  'Zero network requests. ${AppConstants.shortDisclaimer}',
+                  'Offline scanning by default. Manual update checks only. ${AppConstants.shortDisclaimer}',
                   style: TextStyle(fontSize: 12.5, color: uc.peachFg),
                 ),
               ),
@@ -314,10 +390,14 @@ class SettingsScreen extends StatelessWidget {
                     child: const Text('Apache-2.0 License'),
                   ),
                   OutlinedButton(
-                    onPressed: () => showDialog(
+                    onPressed: () => showUnbloatDialog(
                       context: context,
                       builder: (_) => AboutUnbloatDialog(
                         onOpenUrl: controller.nativeBridge.openUrl,
+                        onCheckUpdates: () {
+                          Navigator.of(context).pop();
+                          UpdateDialog.show(context, controller);
+                        },
                       ),
                     ),
                     child: const Text('About Unbloat'),
@@ -390,6 +470,8 @@ class _SwatchCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final uc = context.uc;
     return InkWell(
+      mouseCursor: SystemMouseCursors.click,
+      hoverColor: uc.textPrimary.withValues(alpha: 0.05),
       borderRadius: BorderRadius.circular(10),
       onTap: onTap,
       child: Container(

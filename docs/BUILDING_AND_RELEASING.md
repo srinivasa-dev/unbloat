@@ -15,9 +15,11 @@ flutter build macos --release
 mkdir -p dist/dmg_root
 cp -R build/macos/Build/Products/Release/Unbloat.app dist/dmg_root/
 ln -s /Applications dist/dmg_root/Applications
-hdiutil create -volname "Unbloat" -srcfolder dist/dmg_root -ov -format UDZO dist/Unbloat-v0.1.0-macOS.dmg
-cd dist && shasum -a 256 Unbloat-v0.1.0-macOS.dmg > SHA256SUMS.txt
+hdiutil create -volname "Unbloat" -srcfolder dist/dmg_root -ov -format UDZO dist/Unbloat-v0.2.0-macOS.dmg
+cd dist && shasum -a 256 Unbloat-v0.2.0-macOS.dmg > SHA256SUMS.txt
 ```
+
+Remember to also update `releases/latest.json` with the new version, DMG URL, `sha256`, and release notes so the in-app updater picks up the release immediately without hitting GitHub API rate limits.
 
 ## Gatekeeper (Unsigned Open-Source Builds)
 

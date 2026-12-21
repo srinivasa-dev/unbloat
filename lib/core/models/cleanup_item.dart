@@ -152,7 +152,7 @@ class CleanupItem {
   final String? deleteCommand;
   final String? dryRunCommand;
 
-  /// If non-null, maps to a strictly allowlisted command in NativeBridge.swift.
+  /// If non-null, maps to a strictly allowlisted command in MainFlutterWindow.swift.
   final String? adminCommandId;
 
   /// Direct executable + arguments for official CLI actions (no shell interpolation).

@@ -5,6 +5,9 @@ import '../core/app_controller.dart';
 import '../core/models/cleanup_item.dart';
 import '../theme/unbloat_theme.dart';
 import 'dialogs/legal_and_confirm_dialogs.dart';
+import 'dialogs/unbloat_dialog_helper.dart';
+import 'dialogs/update_dialog.dart';
+import 'dialogs/walkthrough_dialog.dart';
 import 'screens/category_screen.dart';
 import 'screens/command_queue_screen.dart';
 import 'screens/history_screen.dart';
@@ -21,8 +24,65 @@ class AppShell extends StatefulWidget {
   State<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+/// Shared SnackBar helper for cleanup actions across AppShell and CommandQueue.
+void showCleanupResultSnackBar(
+  BuildContext context, {
+  required AppController controller,
+  required CleanupBatchResult result,
+  required DeletionMode mode,
+}) {
+  final String message;
+  if (result.succeededCount == 0 && result.queuedCount > 0) {
+    message =
+        'Could not clean ${result.queuedCount} item(s) automatically. Moved to Command Queue.';
+  } else if (mode == DeletionMode.trash) {
+    message =
+        'Moved ${result.succeededCount} item(s) (~${formatBytes(result.estimatedBytesFreed)}) to Trash. Empty Trash to free disk space.'
+        '${result.queuedCount > 0 ? ' ${result.queuedCount} moved to Command Queue.' : ''}';
+  } else {
+    message =
+        'Deleted ${result.succeededCount} item(s) (~${formatBytes(result.estimatedBytesFreed)}).'
+        '${result.queuedCount > 0 ? ' ${result.queuedCount} moved to Command Queue.' : ''}';
+  }
+
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        duration: const Duration(seconds: 5),
+        action: result.queuedCount > 0
+            ? SnackBarAction(
+                label: 'View Queue',
+                onPressed: () => controller.setNav(NavDestination.commandQueue),
+              )
+            : null,
+      ),
+    );
+}
+
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   bool _disclaimerShown = false;
+  bool _walkthroughShown = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && widget.controller.isInitialized) {
+      widget.controller.refreshFullDiskAccess();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +93,7 @@ class _AppShellState extends State<AppShell> {
       _disclaimerShown = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        showDialog<void>(
+        showUnbloatDialog<void>(
           context: context,
           barrierDismissible: false,
           builder: (ctx) => DisclaimerGateDialog(
@@ -42,9 +102,21 @@ class _AppShellState extends State<AppShell> {
             onAccept: (roots) async {
               Navigator.of(ctx).pop();
               await c.acceptDisclaimerAndRoots(roots);
+              if (!mounted) return;
+              _walkthroughShown = true;
+              await WalkthroughDialog.show(this.context, c);
             },
           ),
         );
+      });
+    } else if (c.isInitialized &&
+        c.settings.needsWalkthrough &&
+        !_walkthroughShown &&
+        !_disclaimerShown) {
+      _walkthroughShown = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        WalkthroughDialog.show(context, c);
       });
     }
 
@@ -189,9 +261,25 @@ class _AppShellState extends State<AppShell> {
                   decoration: BoxDecoration(
                     border: Border(top: BorderSide(color: uc.border)),
                   ),
-                  child: Text(
-                    'Apache-2.0 · v${AppConstants.version}',
-                    style: TextStyle(fontSize: 11.5, color: uc.textMuted),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Apache-2.0 · v${AppConstants.version}',
+                          style: TextStyle(fontSize: 11.5, color: uc.textMuted),
+                        ),
+                      ),
+                      if (c.availableUpdate != null)
+                        InkWell(
+                          mouseCursor: SystemMouseCursors.click,
+                          borderRadius: BorderRadius.circular(999),
+                          onTap: () => UpdateDialog.show(context, c),
+                          child: PastelBadge(
+                            label: c.availableUpdate!.tagName,
+                            tone: PastelTone.mint,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ],
@@ -216,22 +304,70 @@ class _AppShellState extends State<AppShell> {
                     ),
                     child: Row(
                       children: [
-                        Text(
-                          '${c.selectedIds.length} items selected · ${formatBytes(c.selectedBytes)}',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: uc.textPrimary,
+                        Expanded(
+                          child: Wrap(
+                            spacing: 12,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                '${c.selectedIds.length} items selected · ${formatBytes(c.selectedBytes)}',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: uc.textPrimary,
+                                ),
+                              ),
+                              Tooltip(
+                                message:
+                                    'Deletion mode: ${c.settings.deletionMode.label}. Click to change in Settings.',
+                                child: InkWell(
+                                  mouseCursor: SystemMouseCursors.click,
+                                  hoverColor: uc.textPrimary.withValues(
+                                    alpha: 0.05,
+                                  ),
+                                  borderRadius: BorderRadius.circular(6),
+                                  onTap: () =>
+                                      c.setNav(NavDestination.settings),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 6,
+                                      vertical: 3,
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          'Mode: ${c.settings.deletionMode.label}',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color:
+                                                c.settings.deletionMode ==
+                                                    DeletionMode.trash
+                                                ? uc.textMuted
+                                                : uc.peachFg,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 5),
+                                        Icon(
+                                          Icons.info_outline_rounded,
+                                          size: 14,
+                                          color:
+                                              c.settings.deletionMode ==
+                                                  DeletionMode.trash
+                                              ? uc.textMuted
+                                              : uc.peachFg,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        PastelBadge(
-                          label: c.settings.deletionMode.label,
-                          tone: c.settings.deletionMode == DeletionMode.trash
-                              ? PastelTone.mint
-                              : PastelTone.peach,
-                        ),
-                        const Spacer(),
+                        const SizedBox(width: 16),
                         OutlinedButton(
                           onPressed: () =>
                               c.setNav(NavDestination.commandQueue),
@@ -243,22 +379,20 @@ class _AppShellState extends State<AppShell> {
                               ? null
                               : () async {
                                   final targets = c.selectedItems;
+                                  final mode = c.settings.deletionMode;
                                   final ok = await ConfirmCleanDialog.show(
                                     context,
                                     items: targets,
-                                    mode: c.settings.deletionMode,
+                                    mode: mode,
                                   );
                                   if (!ok) return;
                                   final res = await c.cleanItems(targets);
                                   if (!context.mounted) return;
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        'Cleaned ${res.succeededCount} item(s) (~${formatBytes(res.estimatedBytesFreed)}).'
-                                        '${res.queuedCount > 0 ? ' ${res.queuedCount} moved to Command Queue.' : ''}',
-                                      ),
-                                      duration: const Duration(seconds: 4),
-                                    ),
+                                  showCleanupResultSnackBar(
+                                    context,
+                                    controller: c,
+                                    result: res,
+                                    mode: mode,
                                   );
                                 },
                           style: FilledButton.styleFrom(
@@ -315,6 +449,8 @@ class _AppShellState extends State<AppShell> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2.5),
       child: InkWell(
+        mouseCursor: SystemMouseCursors.click,
+        hoverColor: uc.textPrimary.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(10),
         onTap: () => widget.controller.setNav(dest),
         child: Container(

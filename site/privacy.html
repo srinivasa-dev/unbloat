@@ -26,10 +26,13 @@
 
   <main class="doc-body">
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: December 20, 2026 &middot; App: Unbloat (<code>dev.srinivasa.unbloat</code>) &middot; Developer: Srinivasa Yadav</p>
+    <p class="meta">Last updated: December 21, 2026 &middot; App: Unbloat (<code>dev.srinivasa.unbloat</code>) &middot; Developer: Srinivasa Yadav</p>
 
     <h2>The Short Version</h2>
-    <p>Unbloat runs 100% offline on your Mac. It collects zero personal data, makes zero network requests, and ships with zero analytics, advertising, or crash-reporting SDKs.</p>
+    <p>Unbloat scans and cleans your Mac completely offline. It collects zero personal data, makes zero background network requests, and ships with zero analytics, advertising, or crash-reporting SDKs. The only network request happens if you manually click <strong>Check for Updates</strong> in Settings or About Unbloat.</p>
+
+    <h2>Optional Manual Update Checks</h2>
+    <p>When you explicitly click <strong>Check for Updates</strong>, Unbloat fetches release metadata from GitHub (<code>raw.githubusercontent.com</code> or <code>api.github.com</code>) over HTTPS. No personal data, file paths, or device identifiers are sent. If you click <strong>Download &amp; Install</strong>, the DMG is downloaded from GitHub and verified against <code>SHA256SUMS.txt</code> with Apple CryptoKit before installing.</p>
 
     <h2>Local Files Stored by Unbloat</h2>
     <p>Your preferences and local cleanup history stay strictly on your machine:</p>
@@ -38,7 +41,7 @@
     <p>Unbloat never transmits these files anywhere. You can inspect or delete them anytime.</p>
 
     <h2>How to Verify</h2>
-    <p>The macOS entitlements omit <code>com.apple.security.network.client</code>. While Unbloat is open, run <code>lsof -i -a -c Unbloat</code> in Terminal to confirm zero active network sockets.</p>
+    <p>The macOS entitlements omit <code>com.apple.security.network.client</code>. While Unbloat is open and scanning, run <code>lsof -i -a -c Unbloat</code> in Terminal to confirm zero active network sockets.</p>
 
     <h2>This Website (unbloat.srinivasa.dev)</h2>
     <p>This website is static HTML and CSS with no cookies, no ad scripts, and no cross-site tracking. Your theme choice is stored locally in <code>localStorage</code>. It is hosted on Cloudflare Pages and may use cookieless Cloudflare Web Analytics (aggregate page views, referrers, and country only) alongside standard HTTP edge logs to deliver pages and protect against abuse. App downloads are tracked solely through GitHub Releases download counts.</p>

@@ -16,6 +16,7 @@ import 'services/cleanup_executor.dart';
 import 'services/disk_service.dart';
 import 'services/project_guard.dart';
 import 'services/settings_store.dart';
+import 'services/update_service.dart';
 
 enum NavDestination {
   overview,
@@ -41,10 +42,12 @@ class AppController extends ChangeNotifier {
     ProjectGuard? projectGuard,
     CleanupExecutor? cleanupExecutor,
     ScannerRunner? scannerRunner,
+    UpdateService? updateService,
   }) : _disk = diskService ?? const DiskService(),
        nativeBridge = nativeBridge ?? NativeBridgeClient(),
        _settingsStore = settingsStore ?? SettingsStore(),
        _projectGuard = projectGuard ?? ProjectGuard(disk: diskService),
+       updateService = updateService ?? UpdateService(),
        _scannerRunner =
            scannerRunner ??
            ScannerRunner(
@@ -73,6 +76,7 @@ class AppController extends ChangeNotifier {
   final SettingsStore _settingsStore;
   final ProjectGuard _projectGuard;
   final ScannerRunner _scannerRunner;
+  final UpdateService updateService;
   late final CleanupExecutor _executor;
 
   AppSettings settings = const AppSettings();
@@ -80,6 +84,7 @@ class AppController extends ChangeNotifier {
   bool isScanning = false;
   bool isCleaning = false;
   bool hasFullDiskAccess = false;
+  UpdateInfo? availableUpdate;
   String scanStatusText = 'Ready to scan';
   double scanProgress = 0;
   DateTime? lastScannedAt;
@@ -105,7 +110,7 @@ class AppController extends ChangeNotifier {
     isInitialized = true;
     notifyListeners();
 
-    if (autoScan && !settings.needsDisclaimer) {
+    if (autoScan && !settings.needsDisclaimer && !settings.needsWalkthrough) {
       await runScan();
     }
   }
@@ -124,7 +129,15 @@ class AppController extends ChangeNotifier {
     );
     await _settingsStore.save(settings);
     notifyListeners();
-    await runScan();
+  }
+
+  Future<void> completeWalkthrough({bool scanIfNeeded = false}) async {
+    settings = settings.copyWith(walkthroughCompleted: true);
+    await _settingsStore.save(settings);
+    notifyListeners();
+    if (scanIfNeeded && lastScannedAt == null && !isScanning) {
+      await runScan();
+    }
   }
 
   Future<void> updateThemePreference(ThemePreference pref) async {
@@ -166,6 +179,21 @@ class AppController extends ChangeNotifier {
     hasFullDiskAccess = await nativeBridge.checkFullDiskAccess();
     notifyListeners();
   }
+
+  /// Manual-only update check against GitHub Releases. Never runs automatically.
+  Future<UpdateCheckResult> checkForUpdates() async {
+    final result = await updateService.checkForUpdate();
+    if (result.ok) {
+      availableUpdate = result.update;
+      notifyListeners();
+    }
+    return result;
+  }
+
+  Future<UpdateInstallResult> installUpdate(
+    UpdateInfo info, {
+    required void Function(UpdateProgress progress) onProgress,
+  }) => updateService.downloadAndInstall(info, onProgress: onProgress);
 
   Future<void> runScan() async {
     if (isScanning) return;
@@ -276,6 +304,14 @@ class AppController extends ChangeNotifier {
         mode: settings.deletionMode,
       );
       lastBatchResult = result;
+      final queuedIds = result.queuedEntries.map((e) => e.item.id).toSet();
+      final succeededIds = targets
+          .map((t) => t.id)
+          .where((id) => !queuedIds.contains(id))
+          .toSet();
+      if (succeededIds.isNotEmpty) {
+        commandQueue.removeWhere((e) => succeededIds.contains(e.item.id));
+      }
       for (final q in result.queuedEntries) {
         addToCommandQueue(q.item, q.reason);
       }

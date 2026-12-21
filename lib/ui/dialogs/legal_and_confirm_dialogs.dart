@@ -6,6 +6,7 @@ import '../../core/models/cleanup_item.dart';
 import '../../theme/unbloat_theme.dart';
 import '../widgets/formatted_legal_text.dart';
 import '../widgets/unbloat_widgets.dart';
+import 'unbloat_dialog_helper.dart';
 
 class DisclaimerGateDialog extends StatefulWidget {
   const DisclaimerGateDialog({
@@ -31,10 +32,13 @@ class _DisclaimerGateDialogState extends State<DisclaimerGateDialog> {
   Widget build(BuildContext context) {
     final uc = context.uc;
     return Dialog(
-      backgroundColor: uc.card,
+      backgroundColor: uc.dialogBg,
+      surfaceTintColor: Colors.transparent,
+      elevation: 24,
+      shadowColor: uc.dialogShadow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: uc.border),
+        side: BorderSide(color: uc.dialogBorder, width: 1.2),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 640),
@@ -123,16 +127,19 @@ class _DisclaimerGateDialogState extends State<DisclaimerGateDialog> {
                   runSpacing: 8,
                   children: widget.discoveredRoots.map((root) {
                     final selected = _roots.contains(root);
-                    return FilterChip(
-                      selected: selected,
-                      label: Text(root),
-                      onSelected: (v) => setState(() {
-                        if (v) {
-                          _roots.add(root);
-                        } else {
-                          _roots.remove(root);
-                        }
-                      }),
+                    return MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: FilterChip(
+                        selected: selected,
+                        label: Text(root),
+                        onSelected: (v) => setState(() {
+                          if (v) {
+                            _roots.add(root);
+                          } else {
+                            _roots.remove(root);
+                          }
+                        }),
+                      ),
                     );
                   }).toList(),
                 ),
@@ -231,7 +238,7 @@ class ConfirmCleanDialog extends StatelessWidget {
     required List<CleanupItem> items,
     required DeletionMode mode,
   }) async {
-    final result = await showDialog<bool>(
+    final result = await showUnbloatDialog<bool>(
       context: context,
       barrierDismissible: false,
       builder: (_) => ConfirmCleanDialog(items: items, mode: mode),
@@ -247,10 +254,13 @@ class ConfirmCleanDialog extends StatelessWidget {
     final hasAdmin = items.any((i) => i.needsAdmin);
 
     return AlertDialog(
-      backgroundColor: uc.card,
+      backgroundColor: uc.dialogBg,
+      surfaceTintColor: Colors.transparent,
+      elevation: 24,
+      shadowColor: uc.dialogShadow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: uc.border),
+        side: BorderSide(color: uc.dialogBorder, width: 1.2),
       ),
       titlePadding: const EdgeInsets.fromLTRB(28, 24, 28, 12),
       contentPadding: const EdgeInsets.fromLTRB(28, 4, 28, 20),
@@ -396,7 +406,7 @@ class LegalDocDialog extends StatelessWidget {
     required String assetPath,
     required String onlineUrl,
     required void Function(String url) onOpenUrl,
-  }) => showDialog(
+  }) => showUnbloatDialog(
     context: context,
     builder: (_) => LegalDocDialog(
       title: title,
@@ -411,10 +421,13 @@ class LegalDocDialog extends StatelessWidget {
     final uc = context.uc;
     final isPlainLicense = assetPath.endsWith('.txt');
     return AlertDialog(
-      backgroundColor: uc.card,
+      backgroundColor: uc.dialogBg,
+      surfaceTintColor: Colors.transparent,
+      elevation: 24,
+      shadowColor: uc.dialogShadow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: uc.border),
+        side: BorderSide(color: uc.dialogBorder, width: 1.2),
       ),
       titlePadding: const EdgeInsets.fromLTRB(28, 24, 28, 12),
       contentPadding: const EdgeInsets.fromLTRB(28, 8, 28, 20),
@@ -459,15 +472,27 @@ class LegalDocDialog extends StatelessWidget {
 }
 
 class AboutUnbloatDialog extends StatelessWidget {
-  const AboutUnbloatDialog({super.key, required this.onOpenUrl});
+  const AboutUnbloatDialog({
+    super.key,
+    required this.onOpenUrl,
+    this.onCheckUpdates,
+  });
 
   final void Function(String url) onOpenUrl;
+  final VoidCallback? onCheckUpdates;
 
   @override
   Widget build(BuildContext context) {
     final uc = context.uc;
     return AlertDialog(
-      backgroundColor: uc.card,
+      backgroundColor: uc.dialogBg,
+      surfaceTintColor: Colors.transparent,
+      elevation: 24,
+      shadowColor: uc.dialogShadow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: uc.dialogBorder, width: 1.2),
+      ),
       content: SizedBox(
         width: 420,
         child: Column(
@@ -506,8 +531,14 @@ class AboutUnbloatDialog extends StatelessWidget {
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
+              runSpacing: 8,
               alignment: WrapAlignment.center,
               children: [
+                if (onCheckUpdates != null)
+                  FilledButton.tonal(
+                    onPressed: onCheckUpdates,
+                    child: const Text('Check for Updates'),
+                  ),
                 OutlinedButton(
                   onPressed: () => onOpenUrl(AppConstants.websiteUrl),
                   child: const Text('Website'),

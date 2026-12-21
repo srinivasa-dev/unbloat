@@ -1,7 +1,7 @@
 name: unbloat
-description: "100% offline, open-source macOS storage auditor and cleaner for everyday users, gamers, designers, and developers."
+description: "Offline-first, open-source macOS storage auditor and cleaner for everyday users, gamers, designers, and developers."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.14.3

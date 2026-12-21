@@ -1,12 +1,16 @@
 # Unbloat Privacy Policy
 
-Last updated: December 20, 2026
+Last updated: December 21, 2026
 App: Unbloat (dev.srinivasa.unbloat)
 Developer: Srinivasa Yadav (https://srinivasa.dev)
 
 ## The Short Version
 
-Unbloat runs 100% offline on your Mac. It collects zero data, sends zero network requests, and includes zero analytics, trackers, or advertising SDKs.
+Unbloat scans and cleans your Mac completely offline. It collects zero data, sends zero background network requests, and includes zero analytics, trackers, or advertising SDKs. The only network request happens if you manually click **Check for Updates** in Settings or About Unbloat.
+
+## Optional Manual Update Checks
+
+When you explicitly click **Check for Updates**, Unbloat fetches release metadata from GitHub (`raw.githubusercontent.com` or `api.github.com`) over HTTPS. No personal data, file paths, or device identifiers are sent (only a generic `Unbloat-macOS` user agent). If you click **Download & Install**, the `.dmg` is downloaded from GitHub and verified against `SHA256SUMS.txt` using Apple `CryptoKit` before installation.
 
 ## What Stays on Your Mac
 
@@ -18,7 +22,7 @@ Nothing in those files ever leaves your computer. You can delete them at any tim
 
 ## How to Verify Offline Behavior
 
-Unbloat ships without the macOS `com.apple.security.network.client` entitlement. While the app is running, you can verify it has zero open network sockets in Terminal:
+Unbloat ships without the macOS `com.apple.security.network.client` entitlement and makes zero background connections. While the app is running and scanning, you can verify it has zero open network sockets in Terminal:
 
 lsof -i -a -c Unbloat
 

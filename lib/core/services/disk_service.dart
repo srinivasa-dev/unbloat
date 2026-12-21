@@ -29,10 +29,38 @@ class NativeBridgeClient {
     }
   }
 
-  Future<void> openFullDiskAccessSettings() async {
+  Future<bool> openFullDiskAccessSettings() async {
     try {
-      await _channel.invokeMethod<bool>('openFullDiskAccessSettings');
+      return await _channel.invokeMethod<bool>('openFullDiskAccessSettings') ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<String> getAppBundlePath() async {
+    try {
+      final path = await _channel.invokeMethod<String>('getAppBundlePath');
+      if (path != null && path.isNotEmpty) return path;
     } catch (_) {}
+    if (Platform.isMacOS) {
+      final exe = Platform.resolvedExecutable;
+      final marker = '.app/';
+      final idx = exe.indexOf(marker);
+      if (idx != -1) {
+        return exe.substring(0, idx + 4);
+      }
+    }
+    return '/Applications/Unbloat.app';
+  }
+
+  Future<bool> revealAppInFinder() async {
+    try {
+      return await _channel.invokeMethod<bool>('revealAppInFinder') ?? false;
+    } catch (_) {
+      final path = await getAppBundlePath();
+      return revealInFinder(path);
+    }
   }
 
   Future<void> openUrl(String url) async {

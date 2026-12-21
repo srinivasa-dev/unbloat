@@ -142,4 +142,35 @@ void main() {
     expect(res.queuedCount, 1);
     expect(res.queuedEntries.first.reason, contains('SIP'));
   });
+
+  test('falls back to Command Queue when Move to Trash fails and strips trailing slash', () async {
+    final tmp = Directory.systemTemp.createTempSync('unbloat_exec_trash_fail_');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+    final targetDir = Directory(p.join(tmp.path, 'locked_dir'))..createSync();
+    final bridge = _FakeNativeBridge(trashOk: false);
+    final store = SettingsStore(baseDirOverride: tmp);
+    final executor = CleanupExecutor(
+      nativeBridge: bridge,
+      settingsStore: store,
+    );
+
+    final item = CleanupItem(
+      id: 'trash_fail_1',
+      category: CleanupCategory.everydayBusiness,
+      title: 'Locked Cache',
+      subtitle: 'sub',
+      paths: ['${targetDir.path}/'],
+      sizeBytes: 2048,
+      safety: SafetyLevel.safe,
+      privilege: PrivilegeLevel.user,
+      reason: 'locked test',
+    );
+
+    final res = await executor.execute(items: [item], mode: DeletionMode.trash);
+    expect(res.succeededCount, 0);
+    expect(res.queuedCount, 1);
+    expect(bridge.trashedPaths, [targetDir.path]);
+    expect(targetDir.existsSync(), isTrue);
+    expect(res.queuedEntries.first.reason, contains('Permission denied'));
+  });
 }

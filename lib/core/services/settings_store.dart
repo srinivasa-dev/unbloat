@@ -11,6 +11,7 @@ class AppSettings {
   const AppSettings({
     this.acceptedDisclaimerVersion = 0,
     this.onboardingCompleted = false,
+    this.walkthroughCompleted = false,
     this.themePreference = ThemePreference.system,
     this.darkVariant = DarkVariant.slate,
     this.deletionMode = DeletionMode.trash,
@@ -20,6 +21,7 @@ class AppSettings {
 
   final int acceptedDisclaimerVersion;
   final bool onboardingCompleted;
+  final bool walkthroughCompleted;
   final ThemePreference themePreference;
   final DarkVariant darkVariant;
   final DeletionMode deletionMode;
@@ -29,9 +31,12 @@ class AppSettings {
   bool get needsDisclaimer =>
       acceptedDisclaimerVersion < AppConstants.disclaimerVersion;
 
+  bool get needsWalkthrough => !needsDisclaimer && !walkthroughCompleted;
+
   AppSettings copyWith({
     int? acceptedDisclaimerVersion,
     bool? onboardingCompleted,
+    bool? walkthroughCompleted,
     ThemePreference? themePreference,
     DarkVariant? darkVariant,
     DeletionMode? deletionMode,
@@ -41,6 +46,7 @@ class AppSettings {
     acceptedDisclaimerVersion:
         acceptedDisclaimerVersion ?? this.acceptedDisclaimerVersion,
     onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
+    walkthroughCompleted: walkthroughCompleted ?? this.walkthroughCompleted,
     themePreference: themePreference ?? this.themePreference,
     darkVariant: darkVariant ?? this.darkVariant,
     deletionMode: deletionMode ?? this.deletionMode,
@@ -51,6 +57,7 @@ class AppSettings {
   Map<String, dynamic> toJson() => {
     'acceptedDisclaimerVersion': acceptedDisclaimerVersion,
     'onboardingCompleted': onboardingCompleted,
+    'walkthroughCompleted': walkthroughCompleted,
     'themePreference': themePreference.name,
     'darkVariant': darkVariant.name,
     'deletionMode': deletionMode.name,
@@ -62,6 +69,7 @@ class AppSettings {
     acceptedDisclaimerVersion:
         (json['acceptedDisclaimerVersion'] as num?)?.toInt() ?? 0,
     onboardingCompleted: json['onboardingCompleted'] as bool? ?? false,
+    walkthroughCompleted: json['walkthroughCompleted'] as bool? ?? false,
     themePreference: ThemePreference.values.firstWhere(
       (e) => e.name == json['themePreference'],
       orElse: () => ThemePreference.system,

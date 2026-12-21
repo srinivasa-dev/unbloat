@@ -5,6 +5,7 @@ import '../../core/app_controller.dart';
 import '../../core/models/cleanup_item.dart';
 import '../../core/services/command_builder.dart';
 import '../../theme/unbloat_theme.dart';
+import '../app_shell.dart';
 import '../dialogs/legal_and_confirm_dialogs.dart';
 import '../widgets/unbloat_widgets.dart';
 
@@ -120,14 +121,23 @@ class CommandQueueScreen extends StatelessWidget {
                           _CommandCard(
                             entry: entry,
                             onRun: () async {
+                              final mode = controller.settings.deletionMode;
                               final ok = await ConfirmCleanDialog.show(
                                 context,
                                 items: [entry.item],
-                                mode: controller.settings.deletionMode,
+                                mode: mode,
                               );
-                              if (ok) {
-                                await controller.cleanItems([entry.item]);
-                              }
+                              if (!ok) return;
+                              final res = await controller.cleanItems([
+                                entry.item,
+                              ]);
+                              if (!context.mounted) return;
+                              showCleanupResultSnackBar(
+                                context,
+                                controller: controller,
+                                result: res,
+                                mode: mode,
+                              );
                             },
                             onRemove:
                                 controller.commandQueue.any(

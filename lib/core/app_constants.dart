@@ -3,8 +3,8 @@ class AppConstants {
 
   static const String appName = 'Unbloat';
   static const String bundleId = 'dev.srinivasa.unbloat';
-  static const String version = '0.1.0';
-  static const String buildNumber = '1';
+  static const String version = '0.2.0';
+  static const String buildNumber = '2';
   static const String author = 'Srinivasa Yadav';
   static const String authorUrl = 'https://srinivasa.dev';
   static const String licenseName = 'Apache License 2.0';
@@ -14,6 +14,10 @@ class AppConstants {
   static const String repoUrl = 'https://github.com/srinivasa-dev/unbloat';
   static const String issuesUrl = '$repoUrl/issues';
   static const String releasesUrl = '$repoUrl/releases/latest';
+  static const String latestManifestUrl =
+      'https://raw.githubusercontent.com/srinivasa-dev/unbloat/main/releases/latest.json';
+  static const String latestReleaseApiUrl =
+      'https://api.github.com/repos/srinivasa-dev/unbloat/releases/latest';
   static const String websiteUrl = 'https://unbloat.srinivasa.dev';
   static const String privacyUrl = '$websiteUrl/privacy.html';
   static const String termsUrl = '$websiteUrl/terms.html';

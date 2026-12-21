@@ -140,10 +140,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
   Widget _chip(String label, _CategoryFilter value) {
     final selected = _filter == value;
-    return ChoiceChip(
-      label: Text(label),
-      selected: selected,
-      onSelected: (_) => setState(() => _filter = value),
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: ChoiceChip(
+        label: Text(label),
+        selected: selected,
+        onSelected: (_) => setState(() => _filter = value),
+      ),
     );
   }
 }

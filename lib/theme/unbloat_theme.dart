@@ -25,6 +25,10 @@ class UnbloatColors extends ThemeExtension<UnbloatColors> {
     required this.codeBg,
     required this.primaryBtnBg,
     required this.primaryBtnFg,
+    required this.dialogBg,
+    required this.dialogBorder,
+    required this.dialogBarrier,
+    required this.dialogShadow,
   });
 
   final Color canvas;
@@ -47,6 +51,10 @@ class UnbloatColors extends ThemeExtension<UnbloatColors> {
   final Color codeBg;
   final Color primaryBtnBg;
   final Color primaryBtnFg;
+  final Color dialogBg;
+  final Color dialogBorder;
+  final Color dialogBarrier;
+  final Color dialogShadow;
 
   static const light = UnbloatColors(
     canvas: Color(0xFFF8F9FA),
@@ -69,6 +77,10 @@ class UnbloatColors extends ThemeExtension<UnbloatColors> {
     codeBg: Color(0xFFF2F4F7),
     primaryBtnBg: Color(0xFF1A1D21),
     primaryBtnFg: Color(0xFFFFFFFF),
+    dialogBg: Color(0xFFFFFFFF),
+    dialogBorder: Color(0xFFD0D5DD),
+    dialogBarrier: Color(0x66101828),
+    dialogShadow: Color(0x33101828),
   );
 
   static const slateDark = UnbloatColors(
@@ -92,6 +104,10 @@ class UnbloatColors extends ThemeExtension<UnbloatColors> {
     codeBg: Color(0xFF111317),
     primaryBtnBg: Color(0xFF8CD4B2),
     primaryBtnFg: Color(0xFF102019),
+    dialogBg: Color(0xFF23262D),
+    dialogBorder: Color(0xFF3E434F),
+    dialogBarrier: Color(0xBA090A0D),
+    dialogShadow: Color(0xCC000000),
   );
 
   static const pureBlack = UnbloatColors(
@@ -115,6 +131,10 @@ class UnbloatColors extends ThemeExtension<UnbloatColors> {
     codeBg: Color(0xFF08090B),
     primaryBtnBg: Color(0xFF8CD4B2),
     primaryBtnFg: Color(0xFF0D1A14),
+    dialogBg: Color(0xFF181A20),
+    dialogBorder: Color(0xFF3A3F4B),
+    dialogBarrier: Color(0xCC000000),
+    dialogShadow: Color(0xE6000000),
   );
 
   @override
@@ -144,6 +164,10 @@ class UnbloatColors extends ThemeExtension<UnbloatColors> {
       codeBg: Color.lerp(codeBg, other.codeBg, t)!,
       primaryBtnBg: Color.lerp(primaryBtnBg, other.primaryBtnBg, t)!,
       primaryBtnFg: Color.lerp(primaryBtnFg, other.primaryBtnFg, t)!,
+      dialogBg: Color.lerp(dialogBg, other.dialogBg, t)!,
+      dialogBorder: Color.lerp(dialogBorder, other.dialogBorder, t)!,
+      dialogBarrier: Color.lerp(dialogBarrier, other.dialogBarrier, t)!,
+      dialogShadow: Color.lerp(dialogShadow, other.dialogShadow, t)!,
     );
   }
 }
@@ -154,10 +178,18 @@ extension UnbloatThemeX on BuildContext {
 
 ThemeData buildUnbloatTheme(UnbloatColors colors, Brightness brightness) {
   final isDark = brightness == Brightness.dark;
+  final clickableCursor = WidgetStateProperty.resolveWith<MouseCursor>(
+    (states) => states.contains(WidgetState.disabled)
+        ? SystemMouseCursors.basic
+        : SystemMouseCursors.click,
+  );
+  final hoverTint = colors.textPrimary.withValues(alpha: isDark ? 0.08 : 0.05);
+
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
     scaffoldBackgroundColor: colors.canvas,
+    hoverColor: hoverTint,
     colorScheme: ColorScheme(
       brightness: brightness,
       primary: colors.primaryBtnBg,
@@ -201,6 +233,79 @@ ThemeData buildUnbloatTheme(UnbloatColors colors, Brightness brightness) {
         side: BorderSide(color: colors.border),
       ),
     ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: colors.dialogBg,
+      barrierColor: colors.dialogBarrier,
+      surfaceTintColor: Colors.transparent,
+      elevation: 24,
+      shadowColor: colors.dialogShadow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: colors.dialogBorder, width: 1.2),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: ButtonStyle(
+        mouseCursor: clickableCursor,
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: ButtonStyle(
+        mouseCursor: clickableCursor,
+        overlayColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.hovered) ? hoverTint : null,
+        ),
+        side: WidgetStateProperty.resolveWith(
+          (states) => BorderSide(
+            color: states.contains(WidgetState.hovered)
+                ? colors.textMuted.withValues(alpha: 0.55)
+                : colors.border,
+          ),
+        ),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: ButtonStyle(
+        mouseCursor: clickableCursor,
+        overlayColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.hovered) ? hoverTint : null,
+        ),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+      ),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: ButtonStyle(
+        mouseCursor: clickableCursor,
+        overlayColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.hovered) ? hoverTint : null,
+        ),
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        mouseCursor: clickableCursor,
+        overlayColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.hovered) ? hoverTint : null,
+        ),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      side: BorderSide(color: colors.border),
+    ),
+    checkboxTheme: CheckboxThemeData(
+      mouseCursor: clickableCursor,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+    ),
+    listTileTheme: ListTileThemeData(mouseCursor: clickableCursor),
     extensions: [colors],
   );
 }

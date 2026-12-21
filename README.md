@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg">
-    <img alt="Download Unbloat v0.1.0 for macOS" src="https://img.shields.io/badge/Download%20for%20macOS-v0.1.0%20(.dmg%20%C2%B7%2018%20MB)-1D6B46?style=for-the-badge&logo=apple&logoColor=white" />
+  <a href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.2.0/Unbloat-v0.2.0-macOS.dmg">
+    <img alt="Download Unbloat v0.2.0 for macOS" src="https://img.shields.io/badge/Download%20for%20macOS-v0.2.0%20(.dmg%20%C2%B7%2019%20MB)-1D6B46?style=for-the-badge&logo=apple&logoColor=white" />
   </a>
   &nbsp;
   <a href="https://github.com/srinivasa-dev/unbloat/releases">
@@ -19,16 +19,16 @@
 <p align="center">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-green?style=flat-square" /></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%2013%2B-informational?style=flat-square" />
-  <img alt="Offline" src="https://img.shields.io/badge/network-0%20requests%20(offline)-brightgreen?style=flat-square" />
+  <img alt="Offline" src="https://img.shields.io/badge/scanning-100%25%20offline-brightgreen?style=flat-square" />
   <a href="https://github.com/srinivasa-dev/unbloat/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/srinivasa-dev/unbloat/total?style=flat-square&label=downloads&color=blue" /></a>
-  <a href="releases/v0.1.0/SHA256SUMS.txt"><img alt="SHA-256 Checksum" src="https://img.shields.io/badge/checksum-SHA--256-lightgrey?style=flat-square" /></a>
+  <a href="releases/v0.2.0/SHA256SUMS.txt"><img alt="SHA-256 Checksum" src="https://img.shields.io/badge/checksum-SHA--256-lightgrey?style=flat-square" /></a>
 </p>
 
 ## Download & Install
 
-**Direct download:** [Unbloat-v0.1.0-macOS.dmg](https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg) (`18 MB` · macOS 13+ · [SHA-256](releases/v0.1.0/SHA256SUMS.txt) · [All Releases](https://github.com/srinivasa-dev/unbloat/releases))
+**Direct download:** [Unbloat-v0.2.0-macOS.dmg](https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.2.0/Unbloat-v0.2.0-macOS.dmg) (`19 MB` · macOS 13+ · [SHA-256](releases/v0.2.0/SHA256SUMS.txt) · [All Releases](https://github.com/srinivasa-dev/unbloat/releases))
 
-1. Open `Unbloat-v0.1.0-macOS.dmg` and drag **Unbloat** into `/Applications`.
+1. Open `Unbloat-v0.2.0-macOS.dmg` and drag **Unbloat** into `/Applications`.
 2. Double-click **Unbloat** once. Because this is a free, unsigned open-source build (no paid Apple Developer notarization yet), macOS shows *"Apple could not verify Unbloat is free of malware"*. Click **Done** (do **not** click Move to Bin).
 3. Allow it once using either method:
    - **System Settings (no Terminal):** Open **System Settings -> Privacy & Security**, scroll down to **Security**, click **Open Anyway** next to Unbloat, and confirm with Touch ID or your password.
@@ -77,13 +77,16 @@ Unbloat runs 9 modular local scanners (see [docs/SCANNERS_AND_RULES.md](docs/SCA
 ## Themes & Safety Defaults
 
 - **Appearance in Settings:** Defaults to **System**, with **Light**, **Dark (Slate)**, and **Dark (Pure Black)** options.
-- **Move to Trash by default:** Filesystem deletions go to macOS Trash unless you switch to Permanent Delete in Settings. Official CLIs (`simctl`, `brew`, `pnpm`, `docker`) cannot use Trash and are clearly labeled.
+- **Guided sample walkthrough:** First launch includes a short interactive sample preview (never touching real files). Replay it anytime from **Settings -> Guided Walkthrough**.
+- **Guided Full Disk Access setup:** Full Disk Access is optional and only needed for Mail, Safari, and MobileSync backups. Because macOS hides non-App Store apps from that list until added manually, Unbloat walks you through clicking `+` (or dragging `Unbloat.app` from Finder) and refreshes status automatically when you switch back.
+- **Move to Trash by default:** Filesystem deletions go to macOS Trash unless you switch to Permanent Delete in Settings (empty Trash in Finder to reclaim APFS disk space). Official CLIs (`simctl`, `brew`, `pnpm`, `docker`) cannot use Trash and are clearly labeled.
 - **Always asks first:** First-launch disclaimer acceptance and a mandatory confirmation dialog before every deletion.
+- **Manual-only in-app updates:** Check for newer releases inside **Settings -> Updates** or **About Unbloat**. Zero background requests ever happen; downloaded DMGs are verified with SHA-256 before installing.
 - **Copyable Terminal fallback:** Whenever admin rights, Full Disk Access, or SIP block direct deletion, Unbloat shows the exact shell command with a Copy button and dry-run preview.
 
-## Verify it is 100% offline
+## Verify offline scanning behavior
 
-Unbloat is distributed outside the Mac App Store with App Sandbox disabled so it can inspect hidden developer folders. It omits the `com.apple.security.network.client` entitlement entirely. While the app is running, you can confirm zero network sockets in Terminal:
+Unbloat is distributed outside the Mac App Store with App Sandbox disabled so it can inspect hidden developer folders. It omits the `com.apple.security.network.client` entitlement and makes zero background network requests (the only network call happens when you manually click **Check for Updates**). While the app is running and scanning, confirm zero active sockets in Terminal:
 
 ```bash
 lsof -i -a -c Unbloat

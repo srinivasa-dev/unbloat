@@ -176,6 +176,8 @@ class CommandBlock extends StatelessWidget {
           Tooltip(
             message: 'Copy command',
             child: InkWell(
+              mouseCursor: SystemMouseCursors.click,
+              hoverColor: uc.textPrimary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(6),
               onTap: () async {
                 await Clipboard.setData(ClipboardData(text: command));
@@ -244,6 +246,8 @@ class _CleanupRowState extends State<CleanupRow> {
       child: Column(
         children: [
           InkWell(
+            mouseCursor: SystemMouseCursors.click,
+            hoverColor: uc.textPrimary.withValues(alpha: 0.04),
             borderRadius: BorderRadius.circular(14),
             onTap: () => setState(() => _expanded = !_expanded),
             child: Padding(
@@ -350,6 +354,16 @@ class _CleanupRowState extends State<CleanupRow> {
                         );
                       }
                     },
+                  ),
+                  const SizedBox(width: 2),
+                  AnimatedRotation(
+                    turns: _expanded ? 0.5 : 0,
+                    duration: const Duration(milliseconds: 160),
+                    child: Icon(
+                      Icons.expand_more_rounded,
+                      size: 18,
+                      color: uc.textMuted,
+                    ),
                   ),
                 ],
               ),

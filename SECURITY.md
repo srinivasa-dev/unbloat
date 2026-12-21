@@ -4,9 +4,9 @@ Unbloat is a local, 100% offline macOS utility that inspects and deletes files o
 
 ## Threat Model & Guarantees
 
-- **Zero network access:** Neither `DebugProfile.entitlements` nor `Release.entitlements` requests `com.apple.security.network.client`. Users can confirm with `lsof -i -a -c Unbloat`.
+- **Offline-first & manual updates only:** Neither `DebugProfile.entitlements` nor `Release.entitlements` requests `com.apple.security.network.client`. Scanning and cleaning make zero network requests (`lsof -i -a -c Unbloat` stays empty). Only when a user explicitly clicks **Check for Updates**, the native Swift updater contacts allowlisted HTTPS GitHub hosts and verifies `SHA256SUMS.txt` with `CryptoKit.SHA256` before mounting or replacing the app bundle.
 - **No root GUI:** The Flutter interface runs strictly as the normal logged-in user.
-- **Allowlisted admin actions:** Elevated operations in `macos/Runner/NativeBridge.swift` accept only known `commandId` values and validated canonical paths (rejecting SIP paths, traversal `..`, and arbitrary shell strings).
+- **Allowlisted admin actions:** Elevated operations in `macos/Runner/MainFlutterWindow.swift` accept only known `commandId` values and validated canonical paths (rejecting SIP paths, traversal `..`, and arbitrary shell strings).
 - **Safe fallbacks:** When elevation is canceled or denied by macOS (SIP/TCC), Unbloat never attempts workarounds; it shows the exact copyable Terminal command instead.
 - **No credential scanning:** Unbloat never reads or deletes `~/.ssh`, keychains, browser cookies/passwords, `~/.aws/credentials`, `~/.kube/config`, or `~/.npmrc`.
 

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_controller.dart';
 import '../../core/models/cleanup_item.dart';
 import '../../theme/unbloat_theme.dart';
+import '../dialogs/full_disk_access_dialog.dart';
 import '../widgets/unbloat_widgets.dart';
 
 class OverviewScreen extends StatelessWidget {
@@ -42,7 +43,7 @@ class OverviewScreen extends StatelessWidget {
             ),
             if (!controller.hasFullDiskAccess) ...[
               OutlinedButton.icon(
-                onPressed: controller.nativeBridge.openFullDiskAccessSettings,
+                onPressed: () => FullDiskAccessDialog.show(context, controller),
                 icon: const Icon(Icons.shield_outlined, size: 15),
                 label: const Text('Full Disk Access'),
               ),

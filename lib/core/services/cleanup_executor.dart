@@ -163,7 +163,10 @@ class CleanupExecutor {
     DeletionMode mode,
   ) async {
     for (final raw in paths) {
-      final path = DiskService.expandHome(raw);
+      final expanded = DiskService.expandHome(raw).trim();
+      final path = expanded.length > 1 && expanded.endsWith('/')
+          ? expanded.substring(0, expanded.length - 1)
+          : expanded;
       if (DiskService.isSipProtected(path)) {
         return NativeActionResult(
           ok: false,

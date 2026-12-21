@@ -57,7 +57,7 @@
         Unbloat scans your Mac completely offline, breaks down the mystery grey bar in plain English, protects active projects, and gives you copyable Terminal commands whenever macOS blocks direct cleanup.
       </p>
       <div class="cta-row">
-        <a class="btn primary" href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg">Download v0.1.0 (.dmg)</a>
+        <a class="btn primary" href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.2.0/Unbloat-v0.2.0-macOS.dmg">Download v0.2.0 (.dmg)</a>
         <a class="btn secondary" href="https://github.com/srinivasa-dev/unbloat">View Source on GitHub</a>
       </div>
     </section>
@@ -141,18 +141,18 @@
     </section>
 
     <section id="offline">
-      <h2>Verify offline behavior yourself</h2>
-      <p class="sub">Unbloat is distributed outside the Mac App Store without App Sandbox so it can inspect hidden developer paths. It omits the macOS network client entitlement completely.</p>
-      <pre><code># Run this while Unbloat is open. It should return no output.
+      <h2>Verify offline scanning yourself</h2>
+      <p class="sub">Unbloat is distributed outside the Mac App Store without App Sandbox so it can inspect hidden developer paths. Scanning and cleaning make zero network requests, with zero background update checks. Only clicking <strong>Check for Updates</strong> manually contacts GitHub Releases (with SHA-256 verification before installing).</p>
+      <pre><code># Run this while Unbloat is open and scanning. It should return no output.
 lsof -i -a -c Unbloat</code></pre>
       <div class="grid grid-2" style="margin-top:16px;">
         <div class="card">
           <h3>Move to Trash by default</h3>
-          <p style="color:var(--muted);font-size:14px;">Filesystem deletions move to macOS Trash unless you explicitly switch to Permanent Delete in Settings. Official CLI actions (<code>simctl</code>, <code>brew</code>, <code>docker</code>) are clearly labeled because they cannot use Trash.</p>
+          <p style="color:var(--muted);font-size:14px;">Filesystem deletions move to macOS Trash unless you explicitly switch to Permanent Delete in Settings (empty Trash in Finder to reclaim APFS space). First launch also includes a guided sample walkthrough you can replay anytime.</p>
         </div>
         <div class="card">
           <h3>Copyable Terminal fallback</h3>
-          <p style="color:var(--muted);font-size:14px;">If a folder requires admin privileges, Full Disk Access, or is protected by SIP, Unbloat never tries sneaky workarounds. It gives you the exact Terminal command with a Copy button and dry-run preview.</p>
+          <p style="color:var(--muted);font-size:14px;">If a folder requires admin privileges, Full Disk Access, or is protected by SIP, Unbloat guides you through manual setup (including Finder reveal for drag-and-drop) or gives you the exact copyable Terminal command.</p>
         </div>
       </div>
     </section>
@@ -163,18 +163,18 @@ lsof -i -a -c Unbloat</code></pre>
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
           <div>
-            <div style="font-size:18px;font-weight:700;">Unbloat v0.1.0 for macOS</div>
-            <div style="font-size:13px;color:var(--muted);margin-top:4px;">Direct DMG download (~18 MB) &middot; Zero trackers &middot; Move to Trash default</div>
+            <div style="font-size:18px;font-weight:700;">Unbloat v0.2.0 for macOS</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">Direct DMG download (~19 MB) &middot; Zero trackers &middot; Manual-only SHA-256 updates</div>
           </div>
           <div class="cta-row" style="justify-content:flex-start;">
-            <a class="btn primary" href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.1.0/Unbloat-v0.1.0-macOS.dmg">Download DMG</a>
+            <a class="btn primary" href="https://github.com/srinivasa-dev/unbloat/raw/main/releases/v0.2.0/Unbloat-v0.2.0-macOS.dmg">Download DMG</a>
             <a class="btn secondary" href="https://github.com/srinivasa-dev/unbloat/releases">All Releases</a>
-            <a class="btn secondary" href="https://github.com/srinivasa-dev/unbloat/blob/main/releases/v0.1.0/SHA256SUMS.txt">SHA-256</a>
+            <a class="btn secondary" href="https://github.com/srinivasa-dev/unbloat/blob/main/releases/v0.2.0/SHA256SUMS.txt">SHA-256</a>
           </div>
         </div>
         <h3 style="font-size:15px;margin:20px 0 8px;">How to open on first launch (unsigned open-source build)</h3>
         <ol style="margin:0 0 12px 18px;padding:0;font-size:13.5px;color:var(--muted);line-height:1.7;">
-          <li>Open <code>Unbloat-v0.1.0-macOS.dmg</code> and drag <strong>Unbloat</strong> into <code>/Applications</code>.</li>
+          <li>Open <code>Unbloat-v0.2.0-macOS.dmg</code> and drag <strong>Unbloat</strong> into <code>/Applications</code>.</li>
           <li>Double-click <strong>Unbloat</strong> once. Because this open-source build is not yet Apple-notarized ($99/yr Developer ID), macOS shows <em>&ldquo;Apple could not verify Unbloat is free of malware&rdquo;</em>. Click <strong>Done</strong> (do not click Move to Bin).</li>
           <li>Go to <strong>System Settings &rarr; Privacy &amp; Security</strong>, scroll to <strong>Security</strong>, and click <strong>Open Anyway</strong> next to Unbloat. Confirm with Touch ID or your password once.</li>
         </ol>

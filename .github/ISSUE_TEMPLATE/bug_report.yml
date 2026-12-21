@@ -7,7 +7,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: "Unbloat 0.1.0, macOS 15.x, Apple Silicon / Intel"
+      placeholder: "Unbloat 0.2.0, macOS 15.x, Apple Silicon / Intel"
     validations:
       required: true
   - type: textarea
